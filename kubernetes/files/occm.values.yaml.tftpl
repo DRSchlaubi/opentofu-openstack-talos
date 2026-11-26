@@ -1,0 +1,42 @@
+logVerbosityLevel: 2
+nodeSelector:
+  node-role.kubernetes.io/control-plane: ""
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 64Mi
+cloudConfig:
+  global:
+    %{~ if auth_url != null ~}
+    auth-url: ${auth_url}
+    %{~ endif ~}
+    application-credential-name: ${app_name}
+    application-credential-id: ${app_id}
+    application-credential-secret: ${app_secret}
+    region: ${region}
+    tenant-id: ${project_id}
+  loadBalancer:
+    %{~ if floating_network_id != null ~}
+    floating-network-id: ${floating_network_id}
+    %{~ endif ~}
+    subnet-id: ${subnet_id}
+    member-subnet-id: ${subnet_id}
+    network-id: ${network_id}
+    manage-security-groups: true
+    max-shared-lb: 10
+controllerExtraArgs: |-
+  - --use-service-account-credentials=false
+cluster:
+  name: ${cluster_name}
+
+# Remove flexvoulme mounts
+extraVolumes:
+  - name: k8s-certs
+    hostPath:
+      path: /etc/kubernetes/pki
+extraVolumeMounts:
+  - name: k8s-certs
+    mountPath: /etc/kubernetes/pki
+    readOnly: true

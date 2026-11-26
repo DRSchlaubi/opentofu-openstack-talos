@@ -1,0 +1,45 @@
+# values.yaml - development install with bundled MySQL
+wordpress:
+  siteTitle: My Blog
+  siteUrl: http://localhost:80
+  adminUser: admin
+  adminPassword: change-me
+  adminEmail: admin@example.com
+  # This is needed because we do not know our IP before it is provisioned by OpenStack DO NOT use this in production
+  configExtra: |
+    define('WP_HOME',    'http://' . $_SERVER['HTTP_HOST']);
+    define('WP_SITEURL', 'http://' . $_SERVER['HTTP_HOST']);
+  # HTTPS alternative:
+  #configExtra: |
+  #  if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+  #       $_SERVER['HTTPS'] = 'on';
+  #  }
+  #  $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+  #  define('WP_HOME',    $scheme . '://' . $_SERVER['HTTP_HOST']);
+  #  define('WP_SITEURL', $scheme . '://' . $_SERVER['HTTP_HOST']);
+
+mysql:
+  enabled: true
+  auth:
+    password: db-password
+
+persistence:
+  enabled: true
+  size: 10Gi
+  # potentially use storageClass Delete for demo?
+
+php:
+  ini: |
+    upload_max_filesize = 64M
+    post_max_size = 64M
+    memory_limit = 256M
+
+# create a load balalncer in OpenStack for the # https://kubernetes.io/docs/concepts/services-networking/service/
+service:
+  type: LoadBalancer
+  port: 80
+
+bootstrap:
+  # siteUrl: http://localhost
+  enabled: true
+  permalinkStructure: /%postname%/

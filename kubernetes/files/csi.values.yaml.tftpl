@@ -1,0 +1,89 @@
+csi:
+  attacher:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 32M
+      limits:
+  provisioner:
+    topology: "true"
+    resources:
+      requests:
+        cpu: 20m
+        memory: 32M
+  snapshotter:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 32M
+  resizer:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 32M
+  livenessprobe:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16M
+      limits:
+        memory: 32M
+  nodeDriverRegistrar:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16M
+      limits:
+        memory: 32M
+  plugin:
+    # dir does not work on talos read only fs
+    volumes:
+      - name: cacert
+        emptyDir: {}
+    controllerPlugin:
+      replicas: 1
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: openstack-cinder-csi
+                  component: controllerplugin
+              topologyKey: kubernetes.io/hostname
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+    resources:
+      requests:
+        cpu: 25m
+        memory: 128Mi
+      limits:
+        memory: 256Mi
+secret:
+  enabled: true
+  create: true
+  name: cinder-csi-cloud-config
+  data:
+    cloud.conf: |-
+      [Global]
+      auth-url = ${auth_url}
+      application-credential-name = ${app_name}
+      application-credential-id = ${app_id}
+      application-credential-secret = ${app_secret}
+      region = ${region}
+      tenant-id = ${project_id}
+      [BlockStorage]
+      ignore-volume-az = true
+         rescan-on-resize = true
+storageClass:
+  enabled: true
+  delete:
+    parameters:
+      availability: nova
+  retain:
+    isDefault: true
+    parameters:
+      availability: nova
+logVerbosityLevel: 5

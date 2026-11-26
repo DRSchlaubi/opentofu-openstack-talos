@@ -1,0 +1,6 @@
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+certExtraSANs:
+  - ${cluster-address}
+  - ${control-plane-floating-ip}
+  - ${control-plane-ip}
