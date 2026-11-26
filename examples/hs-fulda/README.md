@@ -19,7 +19,7 @@ git clone https://github.com/DRSchlaubi/opentofu-openstack-talos.git
 
 ### Step 2: Configure OpenTofu Variables
 
-Navigate to the `examples/hs-fulda` folder and create a `tofu.tfvars` file with your OpenStack credentials:
+Navigate to the `examples/hs-fulda` folder and create a `terraform.tfvars` file with your OpenStack credentials:
 
 ```hcl
 project  = "CloudComp<your-group-number>"
@@ -51,7 +51,7 @@ Optionally you can also use the Talos dashboard `talosctl dashboard --talosconfi
 Set the `KUBECONFIG` environment variable:
 
 ```sh
-export KUBECONFIG=CloudComp<your-group-number>-k8s.talos.yaml
+export KUBECONFIG=CloudServ<your-group-number>-k8s.talos.yaml
 export TALOSCONFIG=talosconfig
 ```
 
