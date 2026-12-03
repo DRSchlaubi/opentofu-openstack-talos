@@ -94,3 +94,13 @@ variable "auth_url" {
   type     = string
   nullable = true
 }
+
+variable "worker_count" {
+  default = 1
+  type    = number
+}
+
+variable "controlplane_count" {
+  default = 1
+  type    = number
+}
