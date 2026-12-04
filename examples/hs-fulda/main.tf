@@ -4,6 +4,9 @@ locals {
   region           = "RegionOne"
 
   talos_version = "1.14.7"
+
+  worker_count       = 1
+  controlplane_count = 1
 }
 
 variable "project" {
@@ -42,6 +45,9 @@ module "talos" {
   rules_apid_cidr = ["0.0.0.0/0"]
   rules_k8s_cidr  = ["0.0.0.0/0"]
   auth_url        = local.auth_url
+
+  worker_count       = local.worker_count
+  controlplane_count = local.controlplane_count
 }
 
 terraform {

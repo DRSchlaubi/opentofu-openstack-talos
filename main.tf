@@ -28,9 +28,11 @@ module "servers" {
 
   controlplane_secgroup = openstack_networking_secgroup_v2.server.id
   controlplane_subnet   = openstack_networking_subnet_v2.servers.id
+  controlplane_count    = var.controlplane_count
 
   worker_secgroup = openstack_networking_secgroup_v2.agent.id
   worker_subnet   = openstack_networking_subnet_v2.agents.id
+  worker_count    = var.worker_count
 
   floating_pool = var.floating_pool
   lb_subnet     = openstack_networking_subnet_v2.lb.id
