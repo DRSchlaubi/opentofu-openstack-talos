@@ -3,7 +3,7 @@ locals {
   object_store_url = "https://s3.private-cloud.informatik.hs-fulda.de"
   region           = "RegionOne"
 
-  talos_version = "1.14.7"
+  talos_version = "1.14.8"
 
   worker_count       = 1
   controlplane_count = 1
@@ -52,7 +52,8 @@ module "talos" {
   worker_count       = local.worker_count
   controlplane_count = local.controlplane_count
 
-  os_image_id = local.os_image_id
+  os_image_id   = local.os_image_id
+  talos_version = local.talos_version
 }
 
 terraform {
