@@ -44,3 +44,7 @@ variable "lb_subnet" {
   type = string
 }
 
+variable "os_image_id" {
+  type = string
+}
+

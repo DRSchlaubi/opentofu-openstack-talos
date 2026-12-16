@@ -104,3 +104,9 @@ variable "controlplane_count" {
   default = 1
   type    = number
 }
+
+variable "os_image_id" {
+  type = string
+  default = null
+  description = "An OpenStack image ID for Talos, if unspecified a new one will be created from scratch"
+}

@@ -36,6 +36,7 @@ module "servers" {
 
   floating_pool = var.floating_pool
   lb_subnet     = openstack_networking_subnet_v2.lb.id
+  os_image_id   = var.os_image_id
 }
 
 module "kubernetes" {

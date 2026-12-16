@@ -7,6 +7,9 @@ locals {
 
   worker_count       = 1
   controlplane_count = 1
+
+  // Set this to null if a new image should be created
+  os_image_id = "ae4c100a-aa2a-4275-b884-772cd4be009f" // Talos 1.14.8 imported on 16.12.2026
 }
 
 variable "project" {
@@ -48,6 +51,8 @@ module "talos" {
 
   worker_count       = local.worker_count
   controlplane_count = local.controlplane_count
+
+  os_image_id = local.os_image_id
 }
 
 terraform {
