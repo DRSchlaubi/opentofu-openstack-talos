@@ -41,7 +41,7 @@ module "servers" {
 
 module "kubernetes" {
   source     = "./kubernetes"
-  depends_on = [module.servers.kubeconfig]
+  depends_on = [module.servers]
 
   auth_url               = var.auth_url
   cluster_name           = var.name
