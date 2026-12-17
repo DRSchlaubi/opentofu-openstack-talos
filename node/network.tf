@@ -13,7 +13,7 @@ resource "openstack_networking_port_v2" "talos-controlplanes" {
 resource "openstack_networking_floatingip_v2" "talos-controlplanes" {
   pool        = var.floating_pool
   description = "${var.cluster_name}-controlplane-${count.index}"
-  count       = length(openstack_networking_port_v2.talos-workers)
+  count       = length(openstack_networking_port_v2.talos-controlplanes)
 }
 
 resource "openstack_networking_port_v2" "talos-workers" {
