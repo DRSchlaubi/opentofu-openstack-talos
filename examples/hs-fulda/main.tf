@@ -9,7 +9,7 @@ locals {
   controlplane_count = 1
 
   // Set this to null if a new image should be created
-  os_image_id = "ae4c100a-aa2a-4275-b884-772cd4be009f" // Talos 1.14.8 imported on 16.12.2026
+  os_image_id = "76b4a035-bdc7-4d55-9d20-80408dd72314" // Talos 1.14.8 imported on 16.12.2026
 }
 
 variable "project" {
